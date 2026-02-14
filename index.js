@@ -27,6 +27,18 @@ app.post('/api/todos', (req, res) => {
     res.status(201).json(newTodo);
 });
 
+app.delete('/api/todos/:id', (req, res) => {
+    const todoId = parseInt(req.params.id);
+    const todoIndex = todos.findIndex(todo => todo.id === todoId);
+
+    if (todoIndex === -1) {
+        return res.status(404).json({ error: 'Todo not found' });
+    }
+
+    const deletedTodo = todos.splice(todoIndex, 1)[0];
+    res.json(deletedTodo);
+});
+
 app.listen(PORT, () => {
     console.log(`Backend server running on http://localhost:${PORT}`);
 });
